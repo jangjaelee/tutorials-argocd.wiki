@@ -30,7 +30,7 @@ Keycloak에서 ArgoCD에 사용 할 Client ID를 생성 합니다.
 
 좌측의 Clients를 클릭하고 우측 상단에 있는 Create 버튼을 클릭 합니다.
 
-![keycloak_and_argocd_002.png](User%20Manag%204193c/keycloak_and_argocd_002.png)
+![keycloak_and_argocd_002.png](https://github.com/jangjaelee/tutorials-argocd/blob/main/img/keycloak_and_argocd_002.png)
 
 Client ID에 argocd, Clitn Protocol을 openid-connect로 선택합니다.
 
@@ -38,7 +38,7 @@ Root URL에는 Argo CD API Server의 hostname을 입력하고 Save 버튼을 클
 
 ### Step 1.2. Change Callback URI and Base URI
 
-![keycloak_and_argocd_003.png](User%20Manag%204193c/keycloak_and_argocd_003.png)
+![keycloak_and_argocd_003.png](https://github.com/jangjaelee/tutorials-argocd/blob/main/img/keycloak_and_argocd_003.png)
 
 Access Type을 confidential로 설정 합니다.
 
@@ -48,7 +48,7 @@ Base URL은 /applications 으로 설정 합니다.
 
 ### Step 1.3. Checking Keycloak Credentials Secret
 
-![keycloak_and_argocd_004.png](User%20Manag%204193c/keycloak_and_argocd_004.png)
+![keycloak_and_argocd_004.png](https://github.com/jangjaelee/tutorials-argocd/blob/main/img/keycloak_and_argocd_004.png)
 
 Credentials tab으로 이동하여 Secret를 메모지 또는 메모장에 작성합니다. Secret는 뒤에 다룰 *argocd-secret*에 필요한 값 입니다.
 
@@ -58,9 +58,9 @@ Client Scope를 생성 합니다.
 
 Client Scope는 Keycloak과 클라이언트(Argo CD) 간에 정보를 전달 하는데 사용 되며, ArgoCD ConfitMap 내에서 RBAC(역할 기반 접근 제어)를 연결하기 위한 그룹 식별에 사용 됩니다.
 
-![keycloak_and_argocd_005.png](User%20Manag%204193c/keycloak_and_argocd_005.png)
+![keycloak_and_argocd_005.png](https://github.com/jangjaelee/tutorials-argocd/blob/main/img/keycloak_and_argocd_005.png)
 
-![keycloak_and_argocd_006.png](User%20Manag%204193c/keycloak_and_argocd_006.png)
+![keycloak_and_argocd_006.png](https://github.com/jangjaelee/tutorials-argocd/blob/main/img/keycloak_and_argocd_006.png)
 
 그룹 이름에 groups를 입력하고 save 버튼을 클릭 합니다.
 
@@ -68,11 +68,11 @@ Client Scope는 Keycloak과 클라이언트(Argo CD) 간에 정보를 전달 하
 
 새로 생성한 Client Scope를 사용하려면 Client ID에 새로 생성한 Client Scope을 추가해야 합니다.
 
-![keycloak_and_argocd_007.png](User%20Manag%204193c/keycloak_and_argocd_007.png)
+![keycloak_and_argocd_007.png](https://github.com/jangjaelee/tutorials-argocd/blob/main/img/keycloak_and_argocd_007.png)
 
 Client로 이동하고 Step 1.1)에서 생성한 Client를 찾아 클릭 합니다.
 
-![keycloak_and_argocd_008.png](User%20Manag%204193c/keycloak_and_argocd_008.png)
+![keycloak_and_argocd_008.png](https://github.com/jangjaelee/tutorials-argocd/blob/main/img/keycloak_and_argocd_008.png)
 
 사용 가능한 그룹에서 생성한 그룹을 선택하고 Add selected 하여 Assign 합니다.
 
@@ -80,7 +80,7 @@ Client로 이동하고 Step 1.1)에서 생성한 Client를 찾아 클릭 합니�
 
 이제 Client Scope를 사용하기 위해 그룹을 매핑합니다.
 
-![keycloak_and_argocd_009.png](User%20Manag%204193c/keycloak_and_argocd_009.png)
+![keycloak_and_argocd_009.png](https://github.com/jangjaelee/tutorials-argocd/blob/main/img/keycloak_and_argocd_009.png)
 
 Mappers를 클릭한 다음 Create 버튼을 클릭합니다.
 
@@ -94,11 +94,11 @@ Token Claim Name는 Argo CD와 Keycloak 간에 통신하는데 사용되는 Key 
 
 Argo CD 인증에 사용 할 Keycloak 사용자와 그룹을 생성 합니다.
 
-![keycloak_and_argocd_010.png](User%20Manag%204193c/keycloak_and_argocd_010.png)
+![keycloak_and_argocd_010.png](https://github.com/jangjaelee/tutorials-argocd/blob/main/img/keycloak_and_argocd_010.png)
 
 그룹 이름에 “ArgoCDAdmins”로 입력합니다.
 
-![keycloak_and_argocd_011.png](User%20Manag%204193c/keycloak_and_argocd_011.png)
+![keycloak_and_argocd_011.png](https://github.com/jangjaelee/tutorials-argocd/blob/main/img/keycloak_and_argocd_011.png)
 
 Username에 Keycloak 인증에 사용 할 사용자 이름을 입력 합니다.
 
@@ -108,7 +108,7 @@ Groups에서 위에서 생성한 “ArgoCDAdmins”를 찾아 선택후 Save 버
 
 지금까지 Keycloak의 설정을 완료 하였고 다음 step에서 Argo CD OIDC를 설정하겠습니다.
 
-![keycloak_and_argocd_015.png](User%20Manag%204193c/keycloak_and_argocd_015.png)
+![keycloak_and_argocd_015.png](https://github.com/jangjaelee/tutorials-argocd/blob/main/img/keycloak_and_argocd_015.png)
 
 ArgoCD가 Keycloak 인증을 통해 로그인을 할 때 사용하는 사용자 계정의 암호를 설정 합니다.
 
@@ -196,11 +196,11 @@ ArgoCDAdmins의 그룹의 모든 사용자에게 role:admin 역할을 부여 했
 
 - **without Keycloak**
     
-    ![keycloak_and_argocd_012.png](User%20Manag%204193c/keycloak_and_argocd_012.png)
+    ![keycloak_and_argocd_012.png](https://github.com/jangjaelee/tutorials-argocd/blob/main/img/keycloak_and_argocd_012.png)
     
 - with Keycloak
     
-    ![keycloak_and_argocd_013.png](User%20Manag%204193c/keycloak_and_argocd_013.png)
+    ![keycloak_and_argocd_013.png](https://github.com/jangjaelee/tutorials-argocd/blob/main/img/keycloak_and_argocd_013.png)
     
 
 Keycloak을 적용한 로그인 화면과 적용하지 않은 로그인 화면의 차이가 보이시나요?
@@ -209,11 +209,11 @@ Keycloak을 적용한 로그인 화면과 적용하지 않은 로그인 화면�
 
 ### Step 3.2. Login via Keycloak
 
-![keycloak_and_argocd_014.png](User%20Manag%204193c/keycloak_and_argocd_014.png)
+![keycloak_and_argocd_014.png](https://github.com/jangjaelee/tutorials-argocd/blob/main/img/keycloak_and_argocd_014.png)
 
 Step 1.7) 에서 생성한 Keycloak 사용자 ID 또는 email을 사용하여 로그인 합니다.
 
-![login_argocd_server_02.png](User%20Manag%204193c/login_argocd_server_02.png)
+![login_argocd_server_02.png](https://github.com/jangjaelee/tutorials-argocd/blob/main/img/login_argocd_server_02.png)
 
 Wow!! Keycloak 인증을 사용하여 로그인에 성공 했습니다.
 
