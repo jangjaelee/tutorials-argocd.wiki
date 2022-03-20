@@ -16,13 +16,11 @@
 
 ## Step 1. Deploy a Sock Shop Application
 
-### Step 1.1. using Manifest on Web UI
+### Step 1.1. using Web UI
 
-### Step 1.2. using Helm on Web UI
+### Step 1.2. using Application Operator
 
-### Step 1.3. using Manifest by Application Operator
-
-### Step 1.4. using Helm by Application Operator
+### Step 1.3. using CLI
 
 &nbsp;
 
