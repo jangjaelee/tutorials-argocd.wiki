@@ -33,7 +33,7 @@ Argo CD는 클러스터의 현재 상태(current state)와 원하는 상태(desi
 
 ## Architecture
 
-![https://github.com/jangjaelee/tutorials-argocd/blob/main/img/argocd_architecture.png](https://github.com/jangjaelee/tutorials-argocd/blob/main/img/argocd_architecture.png)
+![argocd_architecture.png](https://github.com/jangjaelee/tutorials-argocd/blob/main/img/argocd_architecture.png)
 
 &nbsp;
 
