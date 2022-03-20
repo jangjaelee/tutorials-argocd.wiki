@@ -52,7 +52,6 @@ API 서버는 Web UI, CLI 및 CI/CD 시스템에서 사용하는 API를 노출�
 - 역할 기반 접근 제어 (RBAC, Roll-Based access control) 시행
 - Git webhook 이벤트에 대한 listener/forwarder
 
-&nbsp;
 ### Repository Server
 
 리포지토리 서버는 내부 서비스로 애플리케이션 manifest를 보유하고 있는 Git 리포지토리의 로컬 캐시를 유지관리 하며, 다음의 입력들이 제공되면 쿠버네티스 manifests를 생성 및 반환을 담당 합니다.
@@ -62,7 +61,6 @@ API 서버는 Web UI, CLI 및 CI/CD 시스템에서 사용하는 API를 노출�
 - application path
 - template specific settings: parameters, ksonnet environments, helm values.yaml
 
-&nbsp;
 ### Application Controller
 
 애플리케이션 컨트롤러는 실행 중인 애플리케이션을 지속적으로 모니터링하고 현재 live status를 원하는 target status와 비교하는 쿠버네티스 컨트롤러 입니다.
