@@ -425,6 +425,8 @@ $ curl -k -s https://192.168.1.193:31320 | grep -i 'argo cd'
 
 또는, Ingress를 사용하는 방법도 있으며 Ingress에 대한 설정은 Step 3)을 참조하세요.
 
+&nbsp;
+
 ## Step 2. Argo CD CLI
 
 Step 1) 을 사용하여 설치를 완료 하셨다면 이제는 Argo CD에 CLI를 사용하여 로그인을 하고 admin account의 비밀번호 변경과 추가 account를 생성해보도록 하겠습니다.
@@ -575,6 +577,7 @@ Argo CD CLI는 사용자 목록, 사용자 정보, 암호 변경 등의 기능�
       --new-password <new-user-password>
     ```
     
+&nbsp;
 
 ## Step 3. Connect to Web UI
 
@@ -585,6 +588,8 @@ Argo CD CLI는 사용자 목록, 사용자 정보, 암호 변경 등의 기능�
 ![https://github.com/jangjaelee/tutorials-argocd/blob/main/img/login_argocd_server_02.png](https://github.com/jangjaelee/tutorials-argocd/blob/main/img/login_argocd_server_02.png)
 
 Wow!! Argo CD Server 접속에 성공 했습니다.
+
+&nbsp;
 
 ## Step 4. Ingress Configuration
 
