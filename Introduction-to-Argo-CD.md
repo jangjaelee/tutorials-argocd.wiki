@@ -78,13 +78,8 @@ API 서버는 Web UI, CLI 및 CI/CD 시스템에서 사용하는 API를 노출�
 - Refresh
 - Health
 - Tools, Application Source Type (Kustomize, Ksonnet, Helm, Jsonnet, YAML)
-- Configuration management tool
-
-[Tools - Argo CD - Declarative GitOps CD for Kubernetes](https://argo-cd.readthedocs.io/en/stable/user-guide/application_sources/)
-
-- Configuration management plugin
-
-[Custom Tooling - Argo CD - Declarative GitOps CD for Kubernetes](https://argo-cd.readthedocs.io/en/stable/operator-manual/custom_tools/)
+- Configuration management tool [Tools - Argo CD - Declarative GitOps CD for Kubernetes](https://argo-cd.readthedocs.io/en/stable/user-guide/application_sources/)
+- Configuration management plugin [Custom Tooling - Argo CD - Declarative GitOps CD for Kubernetes](https://argo-cd.readthedocs.io/en/stable/operator-manual/custom_tools/)
 
 &nbsp;
 
