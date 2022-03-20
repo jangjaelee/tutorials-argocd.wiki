@@ -83,7 +83,7 @@ API 서버는 Web UI, CLI 및 CI/CD 시스템에서 사용하는 API를 노출�
 
 &nbsp;
 
-## Features
+## 특징 (Features)
 
 Argo CD는 다음의 특징들을 제공 합니다.
 
