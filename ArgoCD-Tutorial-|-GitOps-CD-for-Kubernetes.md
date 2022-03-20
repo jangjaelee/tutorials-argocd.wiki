@@ -6,4 +6,7 @@
 
 &nbsp;
 
-# Argenda
+## Argenda
+### 1) Introduction to Argo CD
+### 2) Installing Argo CD
+### 3) 
