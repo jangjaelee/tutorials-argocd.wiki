@@ -641,6 +641,8 @@ ingress.networking.k8s.io/argocd-server   nginx   argocd.awx.kr   192.168.1.181 
 
 *annotations*에 *cert-manager.io/cluster-issuer: letsencrypt-prod*와 *spec.tls*는 cert-manager를 사용하여 Let’s Encrypt를 통해 무료 SSL 인증서를 발급받기 위한 부분으로 cert-manager를 사용하지 않는 다면 제거후 사용하시기 바랍니다.
 
+&nbsp;
+
 ## Step 5.  Reset The Admin Password
 
 만약, 관리자 암호를 분실하게 되었을 경우 다음과 같이 관리자 암호를 초기화 할 수 있습니다.
