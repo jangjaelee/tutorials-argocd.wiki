@@ -1,5 +1,3 @@
-# Installing Argo CD (included HA)
-
 ---
 
 2022.03. 이장재    📧 cine0831@gmail.com     📂 [https://github.com/jangjaelee](https://github.com/jangjaelee)
@@ -582,9 +580,9 @@ Argo CD CLI는 사용자 목록, 사용자 정보, 암호 변경 등의 기능�
 
 변경한 암호로 웹브라우저를 사용하여 Web UI에 로그인 해봅니다.
 
-![login_argocd_server_01.png](Installing%2077df4/login_argocd_server_01.png)
+![https://github.com/jangjaelee/tutorials-argocd/blob/main/img/login_argocd_server_01.png](https://github.com/jangjaelee/tutorials-argocd/blob/main/img/login_argocd_server_01.png)
 
-![login_argocd_server_02.png](Installing%2077df4/login_argocd_server_02.png)
+![https://github.com/jangjaelee/tutorials-argocd/blob/main/img/login_argocd_server_02.png](https://github.com/jangjaelee/tutorials-argocd/blob/main/img/login_argocd_server_02.png)
 
 Wow!! Argo CD Server 접속에 성공 했습니다.
 
