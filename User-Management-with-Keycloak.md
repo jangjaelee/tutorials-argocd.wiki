@@ -8,7 +8,7 @@
 
 이 문서는 Argo CD의 사용자 관리를 내장된 기능 Keycloak으로 인증에 사용하도록 ArgoCD를 구성하는 방법에 대하여 알아 보겠습니다.
 
----
+&nbsp;
 
 ## Requirements
 
@@ -18,7 +18,7 @@ Keycloak 설치 방법에 대해서는 다루지 않으니 아래 링크의 내�
 
 🌐 [https://awx.notion.site/Keycloak-4ce45cfb62404f329865860dbc8a6613](https://www.notion.so/Keycloak-4ce45cfb62404f329865860dbc8a6613)
 
----
+&nbsp;
 
 ## Step 1.  Creating a new client in Keycloak
 
@@ -219,7 +219,7 @@ Wow!! Keycloak 인증을 사용하여 로그인에 성공 했습니다.
 
 여기까지 수고하셨습니다.
 
----
+&nbsp;
 
 ## Official Website
 
@@ -234,7 +234,7 @@ Wow!! Keycloak 인증을 사용하여 로그인에 성공 했습니다.
 - Artifact Hub
     - [https://artifacthub.io/packages/helm/argo/argo-cd](https://artifacthub.io/packages/helm/argo/argo-cd)
 
----
+&nbsp;
 
 ## Reference
 
@@ -244,6 +244,6 @@ Wow!! Keycloak 인증을 사용하여 로그인에 성공 했습니다.
 - [https://www.youtube.com/watch?v=qTrCr7DCfHA](https://www.youtube.com/watch?v=qTrCr7DCfHA)
 - [https://ichi.pro/ko/argo-cd-kubernetes-eseo-sijag-mich-silhaeng-50095509234788](https://ichi.pro/ko/argo-cd-kubernetes-eseo-sijag-mich-silhaeng-50095509234788)
 
----
+&nbsp;
 
 **END**
