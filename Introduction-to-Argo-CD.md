@@ -4,6 +4,8 @@
 
 ---
 
+&nbsp;
+
 ## Introduction
 
 Argo CD는 선언적 GitOps 지속적 배포(continuous delivery) 도구로 Git Repository 또는 Helm Chart에 저장된 manifest를 Kubernetes 클러스터에 적용하는 배포 도구 입니다.
