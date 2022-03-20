@@ -1,8 +1,5 @@
----
 
 2022.03. 이장재    📧 cine0831@gmail.com     📂 [https://github.com/jangjaelee](https://github.com/jangjaelee)
-
----
 
 ## Introduction
 
@@ -12,7 +9,6 @@ Argo는 2020년 4월 7일 CNCF에 승인되어 현재는 Incubating 프로젝트
 
 🌐 [**https://www.cncf.io/projects/argo/**](https://www.cncf.io/projects/argo/)
 
----
 
 ## Overview
 
@@ -29,7 +25,6 @@ Argo CD는 GitOps 모델을 기반으로 제작 되었습니다.
 
 Argo CD는 클러스터의 현재 상태(current state)와 원하는 상태(desired state)의 drift 감지 및 수정을 통해 구성 일관성을 보장하며, 이것을 유지하면 운영 노력을 줄이고 환경 전반에 걸쳐 보안을 개선하는데 도움이 됩니다.
 
----
 
 ## Architecture
 
