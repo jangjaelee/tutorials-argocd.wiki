@@ -9,6 +9,6 @@
 &nbsp;
 
 ## Argenda
-### 1) [**Introduction to Argo CD**](https://github.com/jangjaelee/tutorials-argocd/wiki/1)-Introduction-to-Argo-CD)
+### 1) [**Introduction to Argo CD**](https://github.com/jangjaelee/tutorials-argocd/wiki/1)
 ### 2) Installing Argo CD
 ### 3) 
