@@ -26,12 +26,13 @@ Argo CD는 GitOps 모델을 기반으로 제작 되었습니다.
 
 Argo CD는 클러스터의 현재 상태(current state)와 원하는 상태(desired state)의 drift 감지 및 수정을 통해 구성 일관성을 보장하며, 이것을 유지하면 운영 노력을 줄이고 환경 전반에 걸쳐 보안을 개선하는데 도움이 됩니다.
 
+&nbsp;
 
 ## Architecture
 
 ![img/argocd_architecture.png](img/argocd_architecture.png)
 
----
+&nbsp;
 
 ## 구성요소 (Components)
 
@@ -48,6 +49,7 @@ API 서버는 Web UI, CLI 및 CI/CD 시스템에서 사용하는 API를 노출�
 - 역할 기반 접근 제어 (RBAC, Roll-Based access control) 시행
 - Git webhook 이벤트에 대한 listener/forwarder
 
+&nbsp;
 ### Repository Server
 
 리포지토리 서버는 내부 서비스로 애플리케이션 manifest를 보유하고 있는 Git 리포지토리의 로컬 캐시를 유지관리 하며, 다음의 입력들이 제공되면 쿠버네티스 manifests를 생성 및 반환을 담당 합니다.
@@ -57,11 +59,12 @@ API 서버는 Web UI, CLI 및 CI/CD 시스템에서 사용하는 API를 노출�
 - application path
 - template specific settings: parameters, ksonnet environments, helm values.yaml
 
+&nbsp;
 ### Application Controller
 
 애플리케이션 컨트롤러는 실행 중인 애플리케이션을 지속적으로 모니터링하고 현재 live status를 원하는 target status와 비교하는 쿠버네티스 컨트롤러 입니다.
 
----
+&nbsp;
 
 ## 핵심 개념 (Core Concepts)
 
@@ -82,7 +85,7 @@ API 서버는 Web UI, CLI 및 CI/CD 시스템에서 사용하는 API를 노출�
 
 [Custom Tooling - Argo CD - Declarative GitOps CD for Kubernetes](https://argo-cd.readthedocs.io/en/stable/operator-manual/custom_tools/)
 
----
+&nbsp;
 
 ## Features
 
@@ -105,7 +108,7 @@ Argo CD는 다음의 특징들을 제공 합니다.
 - Rollback/Roll-anywhere to any application configuration committed in Git repository
 - PreSync, Sync, PostSync hooks to support complex application rollouts (e.g.blue/green & canary upgrades)
 
----
+&nbsp;
 
 ## Official Website
 
@@ -119,7 +122,7 @@ Argo CD는 다음의 특징들을 제공 합니다.
 - Slack
     - [https://argoproj.github.io/community/join-slack](https://argoproj.github.io/community/join-slack)
 
----
+&nbsp;
 
 ## Reference
 
@@ -129,6 +132,6 @@ Argo CD는 다음의 특징들을 제공 합니다.
 - [https://aws.amazon.com/ko/blogs/korea/new-application-load-balancer-support-for-end-to-end-http-2-and-grpc/](https://aws.amazon.com/ko/blogs/korea/new-application-load-balancer-support-for-end-to-end-http-2-and-grpc/)
 - [https://www.cncf.io/blog/2020/10/09/automating-kubernetes-multi-cluster-config-with-argo-cd/](https://www.cncf.io/blog/2020/10/09/automating-kubernetes-multi-cluster-config-with-argo-cd/)
 
----
+&nbsp;
 
 **END**
