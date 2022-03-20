@@ -26,7 +26,7 @@ Keycloak 설치 방법에 대해서는 다루지 않으니 아래 링크의 내�
 
 Keycloak에서 ArgoCD에 사용 할 Client ID를 생성 합니다.
 
-![keycloak_and_argocd_001.png](User%20Manag%204193c/keycloak_and_argocd_001.png)
+![keycloak_and_argocd_001.png](https://github.com/jangjaelee/tutorials-argocd/blob/main/img/keycloak_and_argocd_001.png)
 
 좌측의 Clients를 클릭하고 우측 상단에 있는 Create 버튼을 클릭 합니다.
 
