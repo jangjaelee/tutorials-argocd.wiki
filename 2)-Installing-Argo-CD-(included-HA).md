@@ -486,7 +486,7 @@ Context 'argocd.awx.kr' updated
 
 admin 계정을 사용 하는 것은 보안에 좋지 않으며 각 팀별로 Argo CD를 사용하여 애플리케이션 배포를 위해 권한을 부여해야 하는 상황이 라면 Argo CD에 신규 사용자 계정을 추가하고 RBAC로 권한을 조정 할 수 있습니다.
 
-Argo CD를 개발팀에서 사용 할 수 있는 frontdev 계정을 하나 추가 해보겠습니다.
+Argo CD를 개발팀에서 사용 할 수 있는 "linux" 계정을 하나 추가 해보겠습니다.
 
 새 사용자는 *argo-cd* ConfigMap에서 정의 합니다.
 
