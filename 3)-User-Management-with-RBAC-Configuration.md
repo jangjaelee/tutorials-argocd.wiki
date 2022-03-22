@@ -98,7 +98,7 @@ $ argocd account list -o yaml
 생성한 로컬 사용자의 암호를 설정 합니다.
 
 ```bash
-*# example)
+# example)
 # $ argocd account update-password \
 #   --account <user name> \
 #   --current-password <current-admin-password> \
@@ -229,7 +229,7 @@ g, groupName, role:org-admin
 새 사용자의 RBAC를 설정 하기에 앞서 개발팀에서 사용 할 *“fundteam-stock”* 프로젝트를 생성 합니다.
 
 ```bash
-*# Create a Project*
+# Create a Project
 $ cat <<EOF | kubectl apply -f -
 apiVersion: argoproj.io/v1alpha1
 kind: AppProject
@@ -283,7 +283,7 @@ appproject.argoproj.io/fundteam-stock created
 “fundteam-stock” 이름의 프로젝트가 생성 되었으며, 잘 생성 되었는지 확인 해보겠습니다.
 
 ```bash
-*# List Project
+# List Project
 $ kubectl get appprojects -n argocd 
 NAME             AGE
 default          6d8h
@@ -319,7 +319,7 @@ spec:
   orphanedResources:
     warn: false
   sourceRepos:
-  - '*'*
+  - '*'
 ```
 
 Argo CD CLI와 Web UI에서도 확인 해보겠습니다.
