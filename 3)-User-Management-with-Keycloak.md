@@ -214,6 +214,7 @@ Keycloak을 적용한 로그인 화면과 적용하지 않은 로그인 화면�
 Step 1.7) 에서 생성한 Keycloak 사용자 ID 또는 email을 사용하여 로그인 합니다.
 
 ![login_argocd_server_02.png](https://github.com/jangjaelee/tutorials-argocd/blob/main/img/login_argocd_server_02.png)
+![keycloak_and_argocd_015.png](https://github.com/jangjaelee/tutorials-argocd/blob/main/img/keycloak_and_argocd_015.png)
 
 Wow!! Keycloak 인증을 사용하여 로그인에 성공 했습니다.
 
