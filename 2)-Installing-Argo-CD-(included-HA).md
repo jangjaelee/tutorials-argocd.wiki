@@ -482,7 +482,7 @@ Password updated
 Context 'argocd.awx.kr' updated
 ```
 
-### Step 2.4. Add an Local User
+### Step 2.4. Add a Local User
 
 admin 계정을 사용 하는 것은 보안에 좋지 않으며 각 팀별로 Argo CD를 사용하여 애플리케이션 배포를 위해 권한을 부여해야 하는 상황이 라면 Argo CD에 신규 사용자 계정을 추가하고 RBAC로 권한을 조정 할 수 있습니다.
 
