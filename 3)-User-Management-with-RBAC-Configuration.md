@@ -410,6 +410,8 @@ metadata:
 
 ### Step 2.5. **Validating and Testing RBAC policies**
 
+&nbsp;
+
 ## Step 3. Connecting Web UI with your Local Users
 
 &nbsp;
