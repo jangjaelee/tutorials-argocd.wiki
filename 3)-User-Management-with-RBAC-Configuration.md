@@ -36,10 +36,10 @@ $ kubectl edit cm/argocd-cm -n argocd
 
 apiVersion: v1
 data:
-  *accounts.dev-stock: apiKey,login
+  accounts.dev-stock: apiKey,login
   accounts.dev-stock.enabled: "true"
   accounts.prod-stock: apiKey,login
-  accounts.prod-stock.enabled: "true"*
+  accounts.prod-stock.enabled: "true"
   application.instanceLabelKey: argocd.argoproj.io/instance
   url: https://argocd.awx.kr
 kind: ConfigMap
@@ -169,17 +169,17 @@ RBAC 구성을 사용하여 역할(role)과 그룹(group)을 정의 할 수 있�
 💡 Tip
 
 1) 사용자가 UI에 로그인만 가능하고 아무 것 도 할 수 없도록 읽기 전용(read-only) 접근 허용에 대한 비활성화
-   *data:
-     policy.default: role:''*
+   data:
+     policy.default: role:''
 
 2) 관리자 계정 비활성화
-   *data:
-     admin.enabled: "false"*
+   data:
+     admin.enabled: "false"
 
 3) 익명 사용자(anonymous) 접근 활성화
-   *data:
+   data:
      # Enables anonymous user access. The anonymous users get default role permissions specified argocd-rbac-cm.yaml.
-     users.anonymous.enabled: "true"*
+     users.anonymous.enabled: "true"
 ```
 
 ### Step 2.1. RABC Permission Structure
