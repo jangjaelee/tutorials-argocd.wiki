@@ -359,22 +359,22 @@ apiVersion: v1
 data:
   policy.csv: |
     # for dev-stock account
-    p, role:dev, applications, create, fundteam-stock/dev-sockshop, allow
-    p, role:dev, applications, delete, fundteam-stock/dev-sockshop, allow
-    p, role:dev, applications, get, fundteam-stock/dev-sockshop, allow
-    p, role:dev, applications, override, fundteam-stock/dev-sockshop, allow
-    p, role:dev, applications, sync, fundteam-stock/dev-sockshop, allow
-    p, role:dev, applications, update, fundteam-stock/dev-sockshop, allow
+    p, role:dev, applications, create, fundteam-stock/dev-stock-application, allow
+    p, role:dev, applications, delete, fundteam-stock/dev-stock-application, allow
+    p, role:dev, applications, get, fundteam-stock/dev-stock-application, allow
+    p, role:dev, applications, override, fundteam-stock/dev-stock-application, allow
+    p, role:dev, applications, sync, fundteam-stock/dev-stock-application, allow
+    p, role:dev, applications, update, fundteam-stock/dev-stock-application, allow
     p, role:dev, projects, get, fundteam-stock, allow
     p, role:dev, clusters, get, https://kubernetes.default.svc, allow
     g, dev-stock, role:dev
 *    # for prod-stock account*
-    p, role:prod, applications, create, fundteam-stock/prod-sockshop, allow
-    p, role:prod, applications, delete, fundteam-stock/prod-sockshop, allow
-    p, role:prod, applications, get, fundteam-stock/prod-sockshop, allow
-    p, role:prod, applications, override, fundteam-stock/prod-sockshop, allow
-    p, role:prod, applications, sync, fundteam-stock/prod-sockshop, allow
-    p, role:prod, applications, update, fundteam-stock/prod-sockshop, allow
+    p, role:prod, applications, create, fundteam-stock/prod-stock-application, allow
+    p, role:prod, applications, delete, fundteam-stock/prod-stock-application, allow
+    p, role:prod, applications, get, fundteam-stock/prod-stock-application, allow
+    p, role:prod, applications, override, fundteam-stock/prod-stock-application, allow
+    p, role:prod, applications, sync, fundteam-stock/prod-stock-application, allow
+    p, role:prod, applications, update, fundteam-stock/prod-stock-application, allow
     p, role:prod, projects, get, fundteam-stock, allow
     p, role:prod, clusters, get, https://kubernetes.default.svc, allow
     g, prod-stock, role:prod
@@ -402,9 +402,9 @@ metadata:
 
 2) *in-cluster (https://kubernetes.default.svc)*에 애플리케이션을 배포 하기 위해 클러스터 정보를 획득 할 수 있게 “get” action을 할당
 
-3) 애플리케이션의 배포를 위해 dev-stock 사용자 계정은 *dev-sockshop* 애플리케이션에 “create, delete, get, override, sync ,update” 6가지을 할당
+3) 애플리케이션의 배포를 위해 dev-stock 사용자 계정은 *dev-stock-application* 애플리케이션에 “create, delete, get, override, sync ,update” 6가지을 할당
 
-4)  애플리케이션의 배포를 위해 prod-stock 사용자 계정은 *prod-sockshop* 애플리케이션에 “create, delete, get, override, sync ,update” 6가지을 할당 
+4)  애플리케이션의 배포를 위해 prod-stock 사용자 계정은 *prod-stock-application* 애플리케이션에 “create, delete, get, override, sync ,update” 6가지을 할당 
 
 5) 마지막으로 *dev-stock* 사용자 계정은 *role:dev* 역할을, *prod-stock* 사용자 계정은 *role:prod* 역할을 부여
 
