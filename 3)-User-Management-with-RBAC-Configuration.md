@@ -104,13 +104,13 @@ $ argocd account list -o yaml
 #   --current-password <current-admin-password> \
 #   --new-password <new-user-password>*
 
-*# for dev-stock*
+# for dev-stock
 $ argocd account update-password --account dev-stock
 *** Enter password of currently logged in user (admin):
 *** Enter new password for user dev-stock:
 *** Confirm new password for user dev-stock:
 
-*# for prod-stock*
+# for prod-stock
 $ argocd account update-password --account prod-stock
 *** Enter password of currently logged in user (admin):
 *** Enter new password for user prod-stock:
