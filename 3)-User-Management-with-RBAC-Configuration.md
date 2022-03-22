@@ -400,11 +400,11 @@ metadata:
 
 1) *dev-stock*와 *prod-stock* 사용자 계정은 모두 *fundteam-stock* 프로젝트의 정보를 획득 할 수 있는 “get” action을 할당
 
-2) *in-cluster* (https://kubernetes.default.svc)에 애플리케이션을 배포 하기 위해 클러스터 정보를 획득 할 수 있게 “get” action을 할당
+2) *in-cluster* https://kubernetes.default.svc에 애플리케이션을 배포 하기 위해 클러스터 정보를 획득 할 수 있게 “get” action을 할당
 
 3) 애플리케이션의 배포를 위해 dev-stock 사용자 계정은 *dev-stock-application* 애플리케이션에 “create, delete, get, override, sync ,update” 6가지을 할당
 
-4)  애플리케이션의 배포를 위해 prod-stock 사용자 계정은 *prod-stock-application* 애플리케이션에 “create, delete, get, override, sync ,update” 6가지을 할당 
+4) 애플리케이션의 배포를 위해 prod-stock 사용자 계정은 *prod-stock-application* 애플리케이션에 “create, delete, get, override, sync ,update” 6가지을 할당 
 
 5) 마지막으로 *dev-stock* 사용자 계정은 *role:dev* 역할을, *prod-stock* 사용자 계정은 *role:prod* 역할을 부여
 
