@@ -495,8 +495,8 @@ $ kubectl edit cm/argocd-cm -n argocd
 
 apiVersion: v1
 data:
-  *accounts.linux: apiKey,login
-  accounts.linux.enabled: "true"*
+  accounts.linux: apiKey,login
+  accounts.linux.enabled: "true"
   application.instanceLabelKey: argocd.argoproj.io/instance
   url: https://argocd.awx.kr
 kind: ConfigMap
@@ -677,6 +677,8 @@ $ kubectl -n argocd patch secret argocd-secret -o json \
 ## Official Website
 
 - Website
+    - [https://argoproj.github.io](https://argoproj.github.io/)
+    - [https://argoproj.github.io/cd](https://argoproj.github.io/cd)
     - [https://argo-cd.readthedocs.io/](https://argo-cd.readthedocs.io/)
         - High Availability (HA)
             - [https://argo-cd.readthedocs.io/en/stable/operator-manual/high_availability/](https://argo-cd.readthedocs.io/en/stable/operator-manual/high_availability/)
@@ -685,6 +687,7 @@ $ kubectl -n argocd patch secret argocd-secret -o json \
             - [https://argo-cd.readthedocs.io/en/stable/operator-manual/rbac/](https://argo-cd.readthedocs.io/en/stable/operator-manual/rbac/)
 - GitHub
     - [https://github.com/argoproj/argo-cd/](https://github.com/argoproj/argo-cd/)
+    - Operator : [https://github.com/argoproj/argo-cd/tree/master/docs/operator-manual](https://github.com/argoproj/argo-cd/tree/master/docs/operator-manual)
 - Artifact Hub
     - [https://artifacthub.io/packages/helm/argo/argo-cd](https://artifacthub.io/packages/helm/argo/argo-cd)
 
@@ -700,5 +703,7 @@ $ kubectl -n argocd patch secret argocd-secret -o json \
 - [https://medium.com/geekculture/create-a-new-user-in-argocd-using-the-cli-and-configmap-8cbb27cf5904](https://medium.com/geekculture/create-a-new-user-in-argocd-using-the-cli-and-configmap-8cbb27cf5904)
 
 &nbsp;
+
+##
 
 **END**
