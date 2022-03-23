@@ -18,7 +18,7 @@
 ## Requirements
 
 - [kubectl](https://kubernetes.io/docs/tasks/tools/install-kubectl/) command-line tool
-- [kubeconfig](https://kubernetes.io/docs/tasks/access-application-cluster/configure-access-multiple-clusters/) file (기본 위치 ~/.kube/config 또는 $HOME/.kube/config)
+- [kubeconfig](https://kubernetes.io/docs/tasks/access-application-cluster/configure-access-multiple-clusters/) file (기본 위치 : Linux는 ~/.kube/config, $HOME/.kube/config 또는 Windows는 %USERPROFILE%/.kube/config)
 
 &nbsp;
 
