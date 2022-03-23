@@ -18,10 +18,10 @@ Argo CD는 RBAC 기능을 사용하여 리소스에 대한 접근 제한을 할 
 
 ## Assumptions
 
-- 개발팀은 “fundteam-stock” 프로젝트에 모든 권한을 소유하고 있음
+- 개발팀은 “fundteam-stock” Project에 모든 권한을 할당
 - 개발팀에서 애플리케이션을 배포하기 위해 “dev-stock”, “prod-stock” 로컬 사용자 계정을 생성
-- “dev-stock” 계정은 “dev-stock-application” 애플리케이션에 모든 권한을 할당
-- “prod-stock” 계정은 “prod-stock-application” 애플리케이션에 모든 권한을 할당
+- “dev-stock” 계정은 “dev-stock-application” Application에 모든 권한을 할당
+- “prod-stock” 계정은 “prod-stock-application" Application에 모든 권한을 할당
 
 &nbsp;
 
