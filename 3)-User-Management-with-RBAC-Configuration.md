@@ -408,9 +408,213 @@ metadata:
 
 5) 마지막으로 *dev-stock* 사용자 계정은 *role:dev* 역할을, *prod-stock* 사용자 계정은 *role:prod* 역할을 부여
 
-&nbsp;
+### Step 2.5. **Validating and Testing RBAC policies**
+
+RBAC 정책(policy)이 설정한 대로 작동하는지 ArgoCD CLI 도구를 사용하여 정책 검증(policy validate)이 가능 합니다.
+
+```bash
+$ argocd admin settings rbac [flags] [command]
+```
+
+**Step 2.5.1. Validating a policy**
+
+앞서 정의한 *argocd-rbac-cm* ConfigMap을 YAML 파일로 추출하고, 정책을 검증 합니다.
+
+```bash
+# example)
+$ argocd admin settings rbac validate --policy-file <filename : YAML or CSV> [flags]
+```
+
+```bash
+$ kubectl get cm/argocd-rbac-cm -n argocd -o yaml > argocd-rbac-cm.yaml
+$ ls argocd-rbac-cm.yaml
+argocd-rbac-cm.yaml
+
+# YAML 파일 유효성 검증
+$ argocd admin settings rbac validate --policy-file argocd-rbac-cm.yaml
+Policy is valid.
+```
+
+**Step 2.5.2. Testing a policy**
+
+validate를 통해 정의한 RBAC 정책이 유효한지 검증을 했다면 이번에는 역할이느 주체(그룹 또는 로컬 사용자)에 특정 리소스에 대한 특정 작업이 정책에 맞게 권한이 있는지 테스트를 통해 확인을 해보겠습니다.
+
+```bash
+# example)
+$ argocd admin settings rbac can SOMEROLE ACTION RESOURCE SUBRESOURCE [flags]
+```
+
+- 로컬 사용자(local user)와 역할(role)의 RBAC 권한 테스트
+    
+    ```bash
+    # dev-stock 로컬 사용자 cluster resource의 get action testing
+    $ argocd admin settings rbac can dev-stock get clusters 'https://kubernetes.default.svc' --policy-file argocd-rbac-cm.yaml
+    Yes
+    
+    # role:dev 역할 cluster resource의 get action testing
+    $ argocd admin settings rbac can role:dev get clusters 'https://kubernetes.default.svc' --policy-file argocd-rbac-cm.yaml
+    Yes
+    
+    # prod-stock 로컬 사용자 cluster의 get action resource testing
+    $ argocd admin settings rbac can prod-stock get clusters 'https://kubernetes.default.svc' --policy-file argocd-rbac-cm.yaml
+    Yes
+    
+    # role:prod 역할 cluster resource의 get action testing
+    $ argocd admin settings rbac can role:prod get clusters 'https://kubernetes.default.svc' --policy-file argocd-rbac-cm.yaml
+    Yes
+    
+    # role:dev 역할 project resource의 get action testing
+    $ argocd admin settings rbac can role:dev get projects 'fundteam-stock'  --policy-file argocd-rbac-cm.yaml
+    Yes
+    
+    # role:dev 역할 project resource의 create action testing
+    $ argocd admin settings rbac can role:dev create projects 'fundteam-stock'  --policy-file argocd-rbac-cm.yaml
+    No
+    
+    # role:dev 역할 project resource의 delete action testing
+    $ argocd admin settings rbac can role:dev delete projects 'fundteam-stock'  --policy-file argocd-rbac-cm.yaml
+    No
+    
+    # role:dev 역할 application resource의 get action testing
+    # application resource에 특정 object 에만 권한이 있어 테스트에 실패 한다.
+    $ argocd admin settings rbac can role:dev get applications --policy-file argocd-rbac-cm.yaml
+    No
+    
+    # role:dev 역할 application resource의 모든 object에 대해 get action testing
+    $ argocd admin settings rbac can role:dev get applications 'fundteam-stock/*' --policy-file argocd-rbac-cm.yaml
+    No
+    
+    # role:dev 역할 application resource의 dev-stock-application object에 대해 get action testing
+    $ argocd admin settings rbac can role:dev get applications 'fundteam-stock/dev-stock-application' --policy-file argocd-rbac-cm.yaml
+    Yes
+    
+    # role:dev 역할 application resource의 prod-stock-application object에 대해 get action testing
+    $ argocd admin settings rbac can role:dev get applications 'fundteam-stock/prod-stock-application' --policy-file argocd-rbac-cm.yaml
+    No
+    
+    # role:prod 역할 application resource의 prod-stock-application object에 대해 get action testing
+    $ argocd admin settings rbac can role:prod get applications 'fundteam-stock/prod-stock-application' --policy-file argocd-rbac-cm.yaml
+    Yes
+    
+    # dev-stock 로컬 사용자 application resource의 dev-stock-application object에 대해 get action testing
+    $ argocd admin settings rbac can dev-stock get applications 'fundteam-stock/dev-stock-application' --policy-file argocd-rbac-cm.yaml
+    Yes
+    
+    # prod-stock 로컬 사용자 application resource의 dev-stock-application object에 대해 get action testing
+    $ argocd admin settings rbac can prod-stock get applications 'fundteam-stock/dev-stock-application' --policy-file argocd-rbac-cm.yaml
+    No
+    
+    # prod-stock 로컬 사용자 application resource의 prod-stock-application object에 대해 get action testing
+    $ argocd admin settings rbac can prod-stock get applications 'fundteam-stock/prod-stock-application' --policy-file argocd-rbac-cm.yaml
+    Yes
+    ```
+    
+
+다음과 같이 그룹(group)에 대한 RBAC 권한 테스트도 가능합니다.
+
+- 그룹(gorup)의 RBAC 권한 테스트
+    
+    ```bash
+    $ argocd admin settings rbac can <group-name> get applications 'fundteam-stock/*' --policy-file policy.csv
+    Yes
+    ```
+
+&nbsp;    
 
 ## Step 3. Connecting Web UI with your Local Users
+
+이제 개발팀에 Step 1)과 Step2)에서 생성한 Local User와 RBAC를 전달하기에 앞서 Argo CD CLI와 Web UI에서 로그인 해보도록 하겠습니다.
+
+### Step 3.1. Deploy a Application
+
+로그인을 하기에 앞서 Demo Application을 배포 하겠습니다.
+
+Application을 배포하는 이유는 dev-stock와 prod-stock 사용자 계정이 정의한 RBAC 권한으로 작동하는지 확인하기 위함 입니다.
+
+Demo Application은 Stock-Shop: Microservices Demo를 사용 했습니다.
+
+```bash
+$ cat <<EOF | kubectl -f -
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: dev-stock-application
+  namespace: argocd
+spec:
+  destination:
+    name: in-cluster
+    namespace: sock-shop
+  project: fundteam-stock
+  source:
+    path: ./deploy/kubernetes/
+    repoURL: https://github.com/microservices-demo/microservices-demo.git
+    targetRevision: HEAD
+
+    # using Helm
+    #repoURL:
+    #chart:
+EOF
+```
+
+### Step 3.2. Login using Argo CD CLI
+
+dev-stock 사용자 계정으로 로그인 합니다.
+
+```bash
+# dev-stock 로컬 사용자
+$ argocd login argocd.awx.kr --grpc-web
+Username: dev-stock
+Password:
+'dev-stock:login' logged in successfully
+Context 'argocd.awx.kr' updated
+```
+
+이제 Step 3.1)에서 배포한 Application을 확인 해보겠습니다.
+
+```bash
+$ argocd app list
+NAME                   CLUSTER  NAMESPACE  PROJECT         STATUS  HEALTH   SYNCPOLICY  CONDITIONS  REPO                                                          PATH                  TARGET
+dev-stock-application           sock-shop  fundteam-stock  Synced  Healthy  <none>      <none>      https://github.com/microservices-demo/microservices-demo.git  ./deploy/kubernetes/  HEAD
+```
+
+Application이 잘 생성 되었네요.
+
+그런데 dev-stock가 아닌 prod-stock 사용자 계정에서도 Application이 보일까요? 확인해 보겠습니다.
+
+prod-stock 사용자 계정으로 로그인을 하기 위해 dev-stock 사용자 계정을 로그아웃 합니다.
+
+```bash
+$ argocd logout argocd.awx.kr
+Logged out from 'argocd.awx.kr'
+
+$ argocd login argocd.awx.kr --grpc-web
+Username: prod-stock
+Password:
+'prod-stock:login' logged in successfully
+
+$ argocd app list
+NAME  CLUSTER  NAMESPACE  PROJECT  STATUS  HEALTH  SYNCPOLICY  CONDITIONS  REPO  PATH  TARGET
+```
+
+prod-stock 사용자 계정에서는 ‘dev-stock-application’ Application의 권한이 없어 목록에 보이지 않습니다.
+
+### Step 3.3. Login using Web UI
+
+Web UI에 dev-stock 사용자 계정으로 로그인 하고 Application, Cluster, Project, Account를 확인 합니다.
+
+![login_argocd_server_03.png](https://github.com/jangjaelee/tutorials-argocd/blob/main/img/login_argocd_server_03.png)
+
+![argocd_Application_01.png](https://github.com/jangjaelee/tutorials-argocd/blob/main/img/argocd_Application_01.png)
+
+![argocd_Project_02.png](https://github.com/jangjaelee/tutorials-argocd/blob/main/img/argocd_Project_02.png)
+
+![argocd_Cluster_01.png](https://github.com/jangjaelee/tutorials-argocd/blob/main/img/argocd_Cluster_01.png)
+
+![argocd_Account_01.png](https://github.com/jangjaelee/tutorials-argocd/blob/main/img/argocd_Account_01.png)
+
+RBAC 권한에 맞게 잘 동작 하는 것이 확인되네요.
+
+여기까지 User Management with RABC Configuration에 대해서 알아 보았습니다.
 
 &nbsp;
 
