@@ -581,7 +581,7 @@ Argo CD CLI는 사용자 목록, 사용자 정보, 암호 변경 등의 기능�
 
 ## Step 3. Connect to Web UI
 
-변경한 암호로 웹브라우저를 사용하여 Web UI에 로그인 해봅니다.
+Step 1.5) 에서 NodePort로 expose 시킨 {NODE IP} 192.168.1.193와 {NODE Port} 31320 - https://192.168.1.193:31320 조스를 웹브라우저를 사용하여 Web UI에 로그인 해봅니다.
 
 ![https://github.com/jangjaelee/tutorials-argocd/blob/main/img/login_argocd_server_01.png](https://github.com/jangjaelee/tutorials-argocd/blob/main/img/login_argocd_server_01.png)
 
