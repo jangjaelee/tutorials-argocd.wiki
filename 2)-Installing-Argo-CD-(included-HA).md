@@ -285,7 +285,7 @@ helm chart의 values를 표준출력을 사용하여 파일로 생성후 적절�
         application.instanceLabelKey: argocd.argoproj.io/instance
     
       # -- Resource limits and requests for the Argo CD server
-      resources: {}
+      resources:
         limits:
           cpu: 1024m
           memory: 1Gi
@@ -309,7 +309,7 @@ helm chart의 values를 표준출력을 사용하여 파일로 생성후 적절�
         targetMemoryUtilizationPercentage: 50
     
       # -- Resource limits and requests for the Argo CD server
-      resources: {}
+      resources:
         limits:
           cpu: 500m
           memory: 1Gi
