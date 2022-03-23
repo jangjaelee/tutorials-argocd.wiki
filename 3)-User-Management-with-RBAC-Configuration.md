@@ -408,8 +408,6 @@ metadata:
 
 5) 마지막으로 *dev-stock* 사용자 계정은 *role:dev* 역할을, *prod-stock* 사용자 계정은 *role:prod* 역할을 부여
 
-### Step 2.5. **Validating and Testing RBAC policies**
-
 &nbsp;
 
 ## Step 3. Connecting Web UI with your Local Users
