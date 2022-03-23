@@ -114,7 +114,7 @@ Argo CD는 다음의 특징들을 제공 합니다.
     - [https://argo-cd.readthedocs.io/](https://argo-cd.readthedocs.io/)
 - GitHub
     - [https://github.com/argoproj/argo-cd/](https://github.com/argoproj/argo-cd/)
-    - Operator : [https://github.com/argoproj/argo-cd/tree/master/docs/operator-manual)(https://github.com/argoproj/argo-cd/tree/master/docs/operator-manual)
+    - Operator : [https://github.com/argoproj/argo-cd/tree/master/docs/operator-manual](https://github.com/argoproj/argo-cd/tree/master/docs/operator-manual)
 - Artifact Hub
     - [https://artifacthub.io/packages/helm/argo/argo-cd](https://artifacthub.io/packages/helm/argo/argo-cd)
 - Slack
