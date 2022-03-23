@@ -8,7 +8,7 @@
 
 ## Overview
 
-Argo CD는 RBAC 기능을 사용하여 리소스에 대한 접근 제한을 할 수 있습니다. 그러나 Argo CD에는 자체 사용자 관리 시스템이 없어 내장된 사용자가 admin 계정 1개 뿐이며 이는 super admin user로서 시스템에 대한 무제한 접근 권한을 가지고 있습니다.
+Argo CD는 RBAC 기능을 사용하여 리소스에 대한 접근 제한을 할 수 있습니다. 그러나 Argo CD에는 자체 사용자 관리 시스템이 없어 내장된 사용자가 admin 계정 1개 뿐이며 이는 Suer Admin User로서 시스템에 대한 무제한 접근 권한을 가지고 있습니다.
 
 로컬 사용자가 또는 SSO를 구성하면 추가적인 RABC 역할을 정의할 수 있으며 SSO 그룹 또는 로컬 사용자를 역할에 매핑하여 사용할 수 있습니다.
 
@@ -178,13 +178,13 @@ RBAC 구성을 사용하여 역할(role)과 그룹(group)을 정의 할 수 있�
 
 3) 익명 사용자(anonymous) 접근 활성화
    data:
-     # Enables anonymous user access. The anonymous users get default role permissions specified argocd-rbac-cm.yaml.
+     # Enables anonymous user access. The anonymous users get default role permissions specified argocd-rbac-cm.yaml
      users.anonymous.enabled: "true"
 ```
 
 ### Step 2.1. RABC Permission Structure
 
-Argo CD의 RBAC 권한 구조는 정책(policy)는 “p”로 식별되고 그룹(group) “g”는 식별 됩니다.
+Argo CD의 RBAC 권한 구조는 정책(policy) “p”로 식별되고 그룹(group) “g”는 식별 됩니다.
 
 ```bash
 # policy.csv is an file containing user-defined RBAC policies and role definitions (optional).
@@ -198,7 +198,7 @@ p, role:org-admin, applications, *, */*, allow
 g, groupName, role:org-admin
 ```
 
-권한 정의를 세분화 하면 applications와 resource로 나누어지며 resource는 Argo CD의 유형에 따라 약간 다릅니다.
+권한 정의를 세분화 하면 applications와 resources로 나누어지며 resources는 Argo CD의 유형에 따라 약간 다릅니다.
 
 ```bash
 1) applications 권한을 제외한 모든 리소스
