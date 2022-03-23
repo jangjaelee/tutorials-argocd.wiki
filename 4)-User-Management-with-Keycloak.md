@@ -127,13 +127,13 @@ metadata:
   name: argocd-cm
   namespace: argocd
 data:
-  *oidc.config: |
+  oidc.config: |
     name: Keycloak
     issuer: https://keycloak.awx.kr/auth/realms/awx   # https://<keycloak url>/auth/realms/<realm name>
     clientID: argocd   # <client id from keycloak>
     clientSecret: $oidc.keycloak.clientSecret
     requestedScopes: ["openid", "profile", "email", "groups"]
-  url: https://argocd.awx.kr  # https://<argocd Web url>*
+  url: https://argocd.awx.kr  # https://<argocd Web url>
 ```
 
 ### Step 2.2. Encode the Keycloak Credentials and Add the Secret to ArgoCD Secret
@@ -156,7 +156,7 @@ metadata:
 data:
   admin.password: JDJhJDEwJDlzS0xadndTMGZsZS9mTWlwOGlzY2V6cm9vb0R0SDFIbHJKSy9xZVpFLmM5algzUUtWS0FM
   admin.passwordMtime: MjAyMi0wMy0yMFQxNzoxMzo0MFM=
-  *oidc.keycloak.clientSecret: TEVIUkZLWWRLQnpHRjQ3amtPMVRDYjlZTXJ0VUJIeHgK*
+  oidc.keycloak.clientSecret: TEVIUkZLWWRLQnpHRjQ3amtPMVRDYjlZTXJ0VUJIeHgK
   server.secretkey: d1RCa3pYZGgzWUNYbWd2b3ZsTnZvNm5GZk9adE9GUXZBNjBiN3QrVU9yMD0=
 ```
 
@@ -176,7 +176,7 @@ metadata:
   namespace: argocd
 data:
   policy.csv: |
-    g, *ArgoCDAdmins*, role:admin
+    g, ArgoCDAdmins, role:admin
     p, role:org-admin, applications, *, */*, allow
     p, role:org-admin, clusters, get, *, allow
     p, role:org-admin, repositories, get, *, allow
@@ -225,13 +225,18 @@ Wow!! Keycloak 인증을 사용하여 로그인에 성공 했습니다.
 ## Official Website
 
 - Website
+    - [https://argoproj.github.io](https://argoproj.github.io/)
+    - [https://argoproj.github.io/cd](https://argoproj.github.io/cd)
     - [https://argo-cd.readthedocs.io/](https://argo-cd.readthedocs.io/)
-        - User Management with RBAC
-            - [https://argo-cd.readthedocs.io/en/stable/operator-manual/user-management/](https://argo-cd.readthedocs.io/en/stable/operator-manual/user-management/)
-            - [https://argo-cd.readthedocs.io/en/stable/operator-manual/user-management/keycloak/](https://argo-cd.readthedocs.io/en/stable/operator-manual/user-management/keycloak/)
-            - [https://argo-cd.readthedocs.io/en/stable/operator-manual/rbac/](https://argo-cd.readthedocs.io/en/stable/operator-manual/rbac/)
+        - User Management
+            - Overview : [https://argo-cd.readthedocs.io/en/stable/operator-manual/user-management/](https://argo-cd.readthedocs.io/en/stable/operator-manual/user-management/)
+            - Keycloak : [https://argo-cd.readthedocs.io/en/stable/operator-manual/user-management/keycloak/](https://argo-cd.readthedocs.io/en/stable/operator-manual/user-management/keycloak/)
+            - RBACK : [https://argo-cd.readthedocs.io/en/stable/operator-manual/rbac/](https://argo-cd.readthedocs.io/en/stable/operator-manual/rbac/)
+        - RBAC rules for managing GnuPG keys
+            - [https://argo-cd.readthedocs.io/en/stable/user-guide/gpg-verification/#rbac-rules-for-managing-gnupg-keys](https://argo-cd.readthedocs.io/en/stable/user-guide/gpg-verification/#rbac-rules-for-managing-gnupg-keys)
 - GitHub
     - [https://github.com/argoproj/argo-cd/](https://github.com/argoproj/argo-cd/)
+    - Operator : [https://github.com/argoproj/argo-cd/tree/master/docs/operator-manual](https://github.com/argoproj/argo-cd/tree/master/docs/operator-manual)
 - Artifact Hub
     - [https://artifacthub.io/packages/helm/argo/argo-cd](https://artifacthub.io/packages/helm/argo/argo-cd)
 
@@ -246,5 +251,7 @@ Wow!! Keycloak 인증을 사용하여 로그인에 성공 했습니다.
 - [https://ichi.pro/ko/argo-cd-kubernetes-eseo-sijag-mich-silhaeng-50095509234788](https://ichi.pro/ko/argo-cd-kubernetes-eseo-sijag-mich-silhaeng-50095509234788)
 
 &nbsp;
+
+##
 
 **END**
