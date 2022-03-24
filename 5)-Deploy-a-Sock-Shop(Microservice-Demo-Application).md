@@ -486,7 +486,7 @@ namespace "sock-shop" deleted
 
 ### Step 1.3. using API
 
-Argo CD는 API를 제공 하고 있으며, API Documentation을 Swagger UI를 사용하여 제공 하고 있으며. Argo CD Web UI의 `/swagger-ui` 에서 찾을 수 있습니다.
+Argo CD는 API를 제공 하고 있으며, API Documentation을 Swagger UI를 사용하여 제공 하고 있으며, Argo CD Web UI의 `/swagger-ui` 에서 찾을 수 있습니다.
 
 - `http://{{hostname}/swagger-ui`
 
