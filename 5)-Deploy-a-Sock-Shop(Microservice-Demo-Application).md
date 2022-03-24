@@ -543,7 +543,7 @@ eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJhcmdvY2QiLCJzdWIiOiJhZG1pbjphcGl
 
 파일 생성을 완료 하였으면, Application을 배포 하겠습니다.
 
-```json
+```bash
 $ curl --silent --request POST \
 --url https://argocd.awx.kr/api/v1/applications \
 -H "Content-Type: application/json" \
@@ -655,7 +655,7 @@ $ curl --silent --request POST \
 --url https://argocd.awx.kr/api/v1/applications/msa-demo/sync \
 -H "Content-Type: application/json" \
 -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJhcmdvY2QiLCJzdWIiOiJhZG1pbjphcGlLZXkiLCJuYmYiOjE2NDgxMzQ1ODgsImlhdCI6MTY0ODEzNDU4OCwianRpIjoiNTk1OWVjM2UtMGVmZC00YmY5LWE0NzAtMmU2M2QwYTg4NzNmIn0.V26-kLUTYMreIIxfcppRWZs6-HKMUPFaLpiLomjHFeE" \
-|  jq
+| jq
 
 $ kubectl get all,ing -n sock-shop
 NAME                                READY   STATUS    RESTARTS   AGE
