@@ -221,7 +221,7 @@ sock-shop MSA Demo가 가볍지는 않아 여러분의 실습 환경에 따라 �
 
 ```bash
 $ argocd app list
-NAME                   CLUSTER                         NAMESPACE       PROJECT  STATUS  HEALTH       SYNCPOLICY  CONDITIONS  REPO                                                   PATH  TARGET
+NAME                   CLUSTER                         NAMESPACE       PROJECT  STATUS  HEALTH   SYNCPOLICY  CONDITIONS  REPO                                                   PATH  TARGET
 msa-demo               https://kubernetes.default.svc  sock-shop       default  Synced  Healthy  <none>      <none>      https://jangjaelee.github.io/tutorials-argocd/stable/        0.3.0
 ```
 
