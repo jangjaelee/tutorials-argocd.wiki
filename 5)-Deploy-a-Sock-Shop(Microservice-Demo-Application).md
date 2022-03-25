@@ -395,7 +395,7 @@ EOF
 application.argoproj.io/msa-demo created
 ```
 
-Operator를 사용하여 Application을 배포를 했으니 Kubernetes Resources을 확인 해보겠습니다.
+Operator를 사용하여 Application을 배포를 했으니 Kubernetes Resources를 확인 해보겠습니다.
 
 ```bash
 $ kubectl get applications -n argocd -o wide
@@ -473,7 +473,7 @@ ingress.networking.k8s.io/msa-demo-sock-shop-ingress   nginx   sock-shop.awx.kr 
 
 이와 같이 Argo CD Operator (Application CRD)를 사용하여 Application 배포하는 방법을 알아 보았습니다.
 
-다음 진행을 위해 Application을 삭제 합니다. 삭제를 위해 sock-shop의 Kubernetes Resources을 개별적으로 삭제하는 것이 아니라 Argo CD Operator (Application CRD) 삭제하는 것으로 Application을 삭제 할 수 있습니다.
+다음 진행을 위해 Application을 삭제 합니다. 삭제를 위해 sock-shop의 Kubernetes Resources를 개별적으로 삭제하는 것이 아니라 Argo CD Operator (Application CRD) 삭제하는 것으로 Application을 삭제 할 수 있습니다.
 
 ```bash
 
