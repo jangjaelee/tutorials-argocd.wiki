@@ -27,9 +27,7 @@
 
 Sock Shop - A Microservice Demo Applicatio의 Helm Chart를 사용하여 배포를 하겠습니다.
 
-그런데 Sock Shop의 Official Helm Chart는 Repository를 제공되지 않고 있어 Official Helm Chart를 약간 수정하여 필자가 생성한 GitHub의 Helm Chart Repository를 사용하겠습니다.
-
-따라하시는 분들도 필자의 Helm Chart Repository를 사용해주시기 바랍니다.
+그런데 Sock Shop의 Official Helm Chart는 Repository를 제공하지 않아, 필자가 Official Helm Chart를 약간 수정하여 생성한 GitHub의 Helm Chart Repository를 사용하겠습니다. 따라하시는 분들도 필자의 Helm Chart Repository를 사용해주시기 바랍니다.
 
 - Custom sock-shop - Helm Chart Repository
     
