@@ -59,7 +59,7 @@ NAME                   CLUSTER                         NAMESPACE       PROJECT  
 msa-demo               https://kubernetes.default.svc  sock-shop       default  OutOfSync  Missing  <none>      <none>      https://jangjaelee.github.io/tutorials-argocd/stable/        0.3.0
 ```
 
-그러나 STATS가 OutOfSync로 실제 실제 sock-shop은 배포되지 않았습니다. 이는 Application이 생성되고 Kubernetes 리소스가 생성되지 않은 초기 상태이기 때문입니다.
+그러나 STATUS가 OutOfSync로 실제 sock-shop은 배포되지 않았습니다. 이는 Application이 생성되고 Kubernetes 리소스가 생성되지 않은 초기 상태이기 때문입니다.
 
 Application을 Sync(동기화)로 배포를 진행하고 msa-demo Application의 상태를 확인해보겠습니다.
 
