@@ -22,7 +22,7 @@
 
 &nbsp;
 
-## Step 1. Install Argo CD
+## Step 1. Installing Argo CD
 
 Argo CD는 manifest와 Helm 설치 두 가지 방법을 제공 합니다.
 
