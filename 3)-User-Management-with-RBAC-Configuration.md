@@ -10,7 +10,7 @@
 
 Argo CD는 RBAC 기능을 사용하여 리소스에 대한 접근 제한을 할 수 있습니다. 그러나 Argo CD에는 자체 사용자 관리 시스템이 없어 내장된 사용자가 admin 계정 1개 뿐이며 이는 Suer Admin User로서 시스템에 대한 무제한 접근 권한을 가지고 있습니다.
 
-로컬 사용자가 또는 SSO를 구성하면 추가적인 RABC 역할을 정의할 수 있으며 SSO 그룹 또는 로컬 사용자를 역할에 매핑하여 사용할 수 있습니다.
+로컬 사용자가 또는 SSO를 구성하면 추가적인 RBAC 역할을 정의할 수 있으며 SSO 그룹 또는 로컬 사용자를 역할에 매핑하여 사용할 수 있습니다.
 
 이 문서에서는 로컬 사용자를 추가하고 RBAC 역할을 정의는 방법에 대해 알아보려고 합니다.
 
@@ -182,7 +182,7 @@ RBAC 구성을 사용하여 역할(role)과 그룹(group)을 정의 할 수 있�
      users.anonymous.enabled: "true"
 ```
 
-### Step 2.1. RABC Permission Structure
+### Step 2.1. RBAC Permission Structure
 
 Argo CD의 RBAC 권한 구조는 정책(policy) “p”로 식별되고 그룹(group) “g”는 식별 됩니다.
 
@@ -204,7 +204,7 @@ g, groupName, role:org-admin
 1) applications 권한을 제외한 모든 리소스
    p, <role/user/gorup>, <resource>, <action>, <object>
 
-2) applicstions 리소스 (application 리소스는 AppProject에 속해 있음)
+2) applications 리소스 (application 리소스는 AppProject에 속해 있음)
    p, <role/user/gorup>, <resource>, <action>, <appproject>/<object>
 ```
 
@@ -614,7 +614,7 @@ Web UI에 dev-stock 사용자 계정으로 로그인 하고 Application, Cluster
 
 RBAC 권한에 맞게 잘 동작 하는 것이 확인되네요.
 
-여기까지 User Management with RABC Configuration에 대해서 알아 보았습니다.
+여기까지 User Management with RBAC Configuration에 대해서 알아 보았습니다.
 
 &nbsp;
 
